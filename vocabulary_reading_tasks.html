@@ -1,0 +1,250 @@
+
+<style>
+  .voc-root { font-family: var(--font-sans); color: var(--color-text-primary); padding: 1rem 0; max-width: 680px; }
+  .section-label { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-secondary); margin: 0 0 8px; }
+  .card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+  .card h2 { font-size: 18px; font-weight: 500; margin: 0 0 1rem; }
+  .card p { font-size: 15px; line-height: 1.8; margin: 0 0 0.75rem; }
+  .card p:last-child { margin-bottom: 0; }
+  em.hl { font-style: normal; font-weight: 500; color: var(--color-text-info); border-bottom: 1.5px solid currentColor; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 1.25rem; flex-wrap: wrap; }
+  .tab { padding: 6px 16px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: transparent; font-size: 14px; cursor: pointer; color: var(--color-text-secondary); transition: all 0.15s; }
+  .tab.active { background: var(--color-background-info); color: var(--color-text-info); border-color: transparent; font-weight: 500; }
+  .task-block { margin-bottom: 1.5rem; }
+  .task-block h3 { font-size: 16px; font-weight: 500; margin: 0 0 10px; }
+  .task-item { font-size: 15px; line-height: 1.7; padding: 8px 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .task-item:last-child { border-bottom: none; }
+  .blank { display: inline-block; width: 120px; border-bottom: 1.5px solid var(--color-border-primary); vertical-align: bottom; margin: 0 4px; }
+  .ans-btn { margin-top: 12px; padding: 6px 18px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: transparent; font-size: 13px; cursor: pointer; color: var(--color-text-secondary); }
+  .ans-btn:hover { background: var(--color-background-secondary); }
+  .answers { margin-top: 10px; padding: 10px 14px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); font-size: 14px; line-height: 1.8; display: none; }
+  .answers.show { display: block; }
+  .mc-option { display: flex; align-items: center; gap: 10px; padding: 7px 0; cursor: pointer; font-size: 15px; }
+  .mc-option input { accent-color: var(--color-text-info); width: 16px; height: 16px; cursor: pointer; }
+  .check-btn { margin-top: 12px; padding: 6px 18px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: transparent; font-size: 13px; cursor: pointer; color: var(--color-text-secondary); }
+  .check-btn:hover { background: var(--color-background-secondary); }
+  .feedback { margin-top: 8px; font-size: 14px; padding: 8px 12px; border-radius: var(--border-radius-md); display: none; }
+  .feedback.correct { background: var(--color-background-success); color: var(--color-text-success); display: block; }
+  .feedback.wrong { background: var(--color-background-danger); color: var(--color-text-danger); display: block; }
+  .tf-item { display: flex; align-items: flex-start; gap: 12px; padding: 8px 0; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 15px; }
+  .tf-item:last-child { border-bottom: none; }
+  .tf-btns { display: flex; gap: 6px; flex-shrink: 0; }
+  .tf-btn { padding: 3px 12px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: transparent; font-size: 13px; cursor: pointer; }
+  .tf-btn:hover { background: var(--color-background-secondary); }
+  .tf-btn.correct { background: var(--color-background-success); color: var(--color-text-success); border-color: transparent; }
+  .tf-btn.wrong { background: var(--color-background-danger); color: var(--color-text-danger); border-color: transparent; }
+  .score-bar { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px 16px; font-size: 15px; margin-top: 1rem; display: none; }
+  .score-bar.show { display: block; }
+</style>
+
+<div class="voc-root">
+  <p class="section-label">Reading + Vocabulary Practice</p>
+
+  <div class="card">
+    <h2>From Zero to Giving Back: The Story of Marcus Webb</h2>
+    <p>Marcus Webb didn't <em class="hl">grow up</em> with money. His family struggled when he was a child, and there was never an <em class="hl">emergency fund</em> to fall back on. Still, he learned to <em class="hl">appreciate</em> every small thing — a warm meal, a kind neighbor, the fact that he was simply a <em class="hl">survivor</em> of a <em class="hl">devastating</em> period in his family's history.</p>
+    <p>As a teenager, Marcus decided to <em class="hl">sign up for</em> a coding bootcamp. It was a turning point. He worked his way into the tech industry, learning to <em class="hl">invest in</em> both his skills and his finances. By thirty, he had built a software company that reached millions of <em class="hl">consumers</em> worldwide. His rise was so rapid and dramatic that people called him <em class="hl">larger than life</em>.</p>
+    <p>Then came the <em class="hl">fame</em>. Magazines wrote about his <em class="hl">incredible</em> journey. Podcasters sat down with him. One interviewer said, "<em class="hl">Dude</em>, you went from nothing to running a billion-dollar company — that's <em class="hl">wild</em>!" Marcus just laughed. "It was a <em class="hl">blast</em>," he said, "but also the hardest thing I've ever done."</p>
+    <p>What makes Marcus stand out is his <em class="hl">wholesome</em> attitude toward <em class="hl">culture</em> and community. He didn't let success change his <em class="hl">occupation</em> or his values. Instead, he chose to <em class="hl">step up</em> and <em class="hl">give back</em>. He began funding youth programs, and whenever a crisis hit a neighborhood, his team would <em class="hl">help out</em> with real resources and <em class="hl">support</em>.</p>
+    <p>"I want to <em class="hl">be around</em> for the next generation," Marcus told a crowd at a charity gala last spring, when the annual fundraising season would <em class="hl">roll around</em>. "Every time that time of year comes, we <em class="hl">break out</em> our biggest ideas." He even joked that he might <em class="hl">wind up</em> running for office someday — after all, as one friend told him, "You've got a <em class="hl">big-ass head</em> full of ideas and <em class="hl">you've got a good shot at</em> actually changing things." The crowd erupted. <em class="hl">Awesome</em>, they thought. Truly <em class="hl">grateful</em> to have someone like him.</p>
+    <p>Whether he runs for president or not, Marcus Webb already shows what it means to <em class="hl">celebrate</em> success not just for yourself — but for everyone around you.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('comprehension')">Comprehension</button>
+    <button class="tab" onclick="showTab('vocabulary')">Vocabulary</button>
+    <button class="tab" onclick="showTab('truefalse')">True / False</button>
+    <button class="tab" onclick="showTab('discussion')">Discussion</button>
+  </div>
+
+  <div id="tab-comprehension">
+    <div class="card">
+      <h2>Reading comprehension</h2>
+
+      <div class="task-block">
+        <h3>1. Multiple choice — choose the best answer</h3>
+
+        <div class="task-item" id="q1">
+          <strong>What did Marcus do as a teenager to change his situation?</strong>
+          <div class="mc-option"><input type="radio" name="q1" value="a"><span>He started his own company right away</span></div>
+          <div class="mc-option"><input type="radio" name="q1" value="b"><span>He signed up for a coding bootcamp</span></div>
+          <div class="mc-option"><input type="radio" name="q1" value="c"><span>He moved to another country</span></div>
+          <div class="mc-option"><input type="radio" name="q1" value="d"><span>He won a scholarship to university</span></div>
+          <button class="check-btn" onclick="checkMC('q1','b','He signed up for a coding bootcamp — the text says this was his turning point.')">Check ↗</button>
+          <div class="feedback" id="q1-fb"></div>
+        </div>
+
+        <div class="task-item" id="q2" style="margin-top:12px">
+          <strong>Why did people describe Marcus as "larger than life"?</strong>
+          <div class="mc-option"><input type="radio" name="q2" value="a"><span>He was physically very tall</span></div>
+          <div class="mc-option"><input type="radio" name="q2" value="b"><span>He appeared in films and TV shows</span></div>
+          <div class="mc-option"><input type="radio" name="q2" value="c"><span>His rise in the tech world was so rapid and dramatic</span></div>
+          <div class="mc-option"><input type="radio" name="q2" value="d"><span>He donated all his money to charity</span></div>
+          <button class="check-btn" onclick="checkMC('q2','c','Correct! The text says his rise was so rapid and dramatic that people called him larger than life.')">Check ↗</button>
+          <div class="feedback" id="q2-fb"></div>
+        </div>
+      </div>
+
+      <div class="task-block">
+        <h3>2. Short answer — answer in your own words</h3>
+        <div class="task-item">1. How did Marcus feel about his difficult childhood? What word in the text tells you this?</div>
+        <div class="task-item">2. What two things did Marcus invest in when he started his career?</div>
+        <div class="task-item">3. In what ways does Marcus "give back" to his community?</div>
+        <div class="task-item">4. What does his friend mean when he says Marcus has "a good shot at changing things"?</div>
+        <button class="ans-btn" onclick="toggleAnswers('sa-ans')">Show sample answers</button>
+        <div class="answers" id="sa-ans">
+          <strong>1.</strong> He was grateful for small things — the word <em>appreciate</em> signals this.<br>
+          <strong>2.</strong> His skills and his finances.<br>
+          <strong>3.</strong> He funds youth programs and sends real resources and support when crises hit neighborhoods.<br>
+          <strong>4.</strong> It means Marcus has a real chance of making a difference if he enters politics.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-vocabulary" style="display:none">
+    <div class="card">
+      <h2>Vocabulary tasks</h2>
+
+      <div class="task-block">
+        <h3>Task A — Fill in the blank</h3>
+        <p style="font-size:13px; color:var(--color-text-secondary); margin-bottom:12px">Use one word or phrase from the story for each sentence.</p>
+        <div class="task-item">1. After the flood, hundreds of <span class="blank"></span> shared their stories with the press.</div>
+        <div class="task-item">2. The concert was amazing — honestly, it was a real <span class="blank"></span>.</div>
+        <div class="task-item">3. She decided to <span class="blank"></span> a gym membership to get in shape.</div>
+        <div class="task-item">4. Every time the holidays <span class="blank"></span>, he starts buying gifts weeks in advance.</div>
+        <div class="task-item">5. The hurricane caused <span class="blank"></span> damage to the coastal town.</div>
+        <div class="task-item">6. He didn't mean to become famous — but now the <span class="blank"></span> follows him everywhere.</div>
+        <div class="task-item">7. They asked the community to <span class="blank"></span> and volunteer after the disaster.</div>
+        <button class="ans-btn" onclick="toggleAnswers('fill-ans')">Show answers</button>
+        <div class="answers" id="fill-ans">
+          1. survivors &nbsp; 2. blast &nbsp; 3. sign up for &nbsp; 4. roll around &nbsp; 5. devastating &nbsp; 6. fame &nbsp; 7. step up
+        </div>
+      </div>
+
+      <div class="task-block">
+        <h3>Task B — Match the phrase to its meaning</h3>
+        <div class="task-item">1. <em>wind up</em></div>
+        <div class="task-item">2. <em>be around</em></div>
+        <div class="task-item">3. <em>break out</em></div>
+        <div class="task-item">4. <em>help out</em></div>
+        <div class="task-item">5. <em>give back</em></div>
+        <button class="ans-btn" onclick="toggleAnswers('match-ans')">Show answers</button>
+        <div class="answers" id="match-ans">
+          1. to end up in a situation / finally do something &nbsp;•&nbsp;
+          2. to be present and available for someone &nbsp;•&nbsp;
+          3. to suddenly start doing something / to take something out &nbsp;•&nbsp;
+          4. to assist someone &nbsp;•&nbsp;
+          5. to return something to society / show gratitude through action
+        </div>
+      </div>
+
+      <div class="task-block">
+        <h3>Task C — Use the word in a sentence</h3>
+        <p style="font-size:13px; color:var(--color-text-secondary); margin-bottom:8px">Write your own sentence using each of the following. Try to write about a real experience.</p>
+        <div class="task-item">1. <em>appreciate</em></div>
+        <div class="task-item">2. <em>wholesome</em></div>
+        <div class="task-item">3. <em>invest in</em></div>
+        <div class="task-item">4. <em>it's wild</em></div>
+        <div class="task-item">5. <em>you've got a good shot at…</em></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-truefalse" style="display:none">
+    <div class="card">
+      <h2>True or false?</h2>
+      <p style="font-size:13px; color:var(--color-text-secondary); margin-bottom:12px">Based on the reading. Click T or F for each statement.</p>
+
+      <div id="tf-list">
+        <div class="tf-item" id="tf1">
+          <span style="flex:1">1. Marcus grew up in a wealthy family with plenty of savings.</span>
+          <div class="tf-btns"><button class="tf-btn" onclick="checkTF(1,'T','F','His family struggled and had no emergency fund.')">T</button><button class="tf-btn" onclick="checkTF(1,'F','F','Correct — his family struggled with no emergency fund.')">F</button></div>
+        </div>
+        <div class="tf-item" id="tf2">
+          <span style="flex:1">2. Marcus's company eventually reached millions of consumers.</span>
+          <div class="tf-btns"><button class="tf-btn" onclick="checkTF(2,'T','T','Correct — the text says his company reached millions of consumers worldwide.')">T</button><button class="tf-btn" onclick="checkTF(2,'F','T','Actually true — the text says his company reached millions of consumers worldwide.')">F</button></div>
+        </div>
+        <div class="tf-item" id="tf3">
+          <span style="flex:1">3. Marcus felt fame changed his values and occupation.</span>
+          <div class="tf-btns"><button class="tf-btn" onclick="checkTF(3,'T','F','The text says he did NOT let success change his occupation or values.')">T</button><button class="tf-btn" onclick="checkTF(3,'F','F','Correct — the text says he did NOT let success change him.')">F</button></div>
+        </div>
+        <div class="tf-item" id="tf4">
+          <span style="flex:1">4. Marcus has definitely announced he will run for president.</span>
+          <div class="tf-btns"><button class="tf-btn" onclick="checkTF(4,'T','F','He only joked about it — "he might wind up running."')">T</button><button class="tf-btn" onclick="checkTF(4,'F','F','Correct — he only joked about possibly running someday.')">F</button></div>
+        </div>
+        <div class="tf-item" id="tf5">
+          <span style="flex:1">5. The word "grateful" in the story describes how the crowd felt about Marcus.</span>
+          <div class="tf-btns"><button class="tf-btn" onclick="checkTF(5,'T','T','Correct — the final paragraph uses "grateful" to describe the crowd\'s feelings.')">T</button><button class="tf-btn" onclick="checkTF(5,'F','T','Actually true — "grateful" describes how the crowd felt about Marcus.')">F</button></div>
+        </div>
+      </div>
+      <div class="score-bar" id="tf-score"></div>
+    </div>
+  </div>
+
+  <div id="tab-discussion" style="display:none">
+    <div class="card">
+      <h2>Discussion questions</h2>
+      <p style="font-size:13px; color:var(--color-text-secondary); margin-bottom:12px">Think about these questions. You can answer them here or discuss with a partner.</p>
+      <div class="task-item">1. Do you think fame always changes a person? Why or why not? Use examples from the text or your own life.</div>
+      <div class="task-item">2. Marcus says he wants to "give back." What does giving back mean to you personally? Have you ever helped out in your community?</div>
+      <div class="task-item">3. The text says Marcus had a "devastating" childhood but still succeeded. What qualities helped him? Can you think of a real person with a similar story?</div>
+      <div class="task-item">4. Would you ever consider running for president or another political office? Use the phrase "I've got a good shot at…" or "I'd wind up…" in your answer.</div>
+      <div class="task-item">5. What is the most "wholesome" or "awesome" thing someone has ever done for you? Practice using these words naturally in your answer.</div>
+      <div style="margin-top:14px">
+        <button class="check-btn" onclick="sendPrompt('Can you ask me one of the discussion questions from the Marcus Webb reading and then give me feedback on my answer?')">Practice with Claude ↗</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showTab(name) {
+  ['comprehension','vocabulary','truefalse','discussion'].forEach(t => {
+    document.getElementById('tab-' + t).style.display = t === name ? 'block' : 'none';
+  });
+  document.querySelectorAll('.tab').forEach((btn, i) => {
+    const names = ['comprehension','vocabulary','truefalse','discussion'];
+    btn.classList.toggle('active', names[i] === name);
+  });
+}
+
+function toggleAnswers(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('show');
+  const btn = el.previousElementSibling;
+  btn.textContent = el.classList.contains('show') ? 'Hide answers' : 'Show answers';
+}
+
+function checkMC(qid, correct, explanation) {
+  const selected = document.querySelector(`input[name="${qid}"]:checked`);
+  const fb = document.getElementById(qid + '-fb');
+  if (!selected) { fb.className = 'feedback wrong'; fb.style.display = 'block'; fb.textContent = 'Please select an answer first.'; return; }
+  if (selected.value === correct) {
+    fb.className = 'feedback correct'; fb.textContent = '✓ ' + explanation;
+  } else {
+    fb.className = 'feedback wrong'; fb.textContent = '✗ Not quite. ' + explanation;
+  }
+}
+
+let tfAnswers = {};
+let tfCorrect = {};
+function checkTF(n, chosen, answer, explanation) {
+  if (tfAnswers[n]) return;
+  tfAnswers[n] = chosen;
+  const row = document.getElementById('tf' + n);
+  const btns = row.querySelectorAll('.tf-btn');
+  const isCorrect = chosen === answer;
+  btns.forEach(btn => {
+    if (btn.textContent === chosen) btn.classList.add(isCorrect ? 'correct' : 'wrong');
+  });
+  tfCorrect[n] = isCorrect;
+  if (Object.keys(tfAnswers).length === 5) {
+    const score = Object.values(tfCorrect).filter(Boolean).length;
+    const bar = document.getElementById('tf-score');
+    bar.classList.add('show');
+    bar.textContent = `Score: ${score} / 5 — ${score === 5 ? 'Perfect!' : score >= 3 ? 'Good work!' : 'Review the reading and try again.'}`;
+  }
+}
+</script>
